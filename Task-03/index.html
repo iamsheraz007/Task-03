@@ -10,11 +10,11 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, sans-serif;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 body{
-    background:#f5f5f5;
+    background:#ffffff;
 }
 
 /* NAVBAR */
@@ -22,108 +22,203 @@ body{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:18px 10%;
+    padding: 0 10%;
+    height: 75px;
     background:#fff;
+    border-bottom: 1px solid #eee;
 }
 
 .logo{
     color:#0097a7;
-    font-size:30px;
-    font-weight:bold;
+    font-size:26px;
+    font-weight:400;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .nav-links{
     display:flex;
     gap:40px;
     list-style:none;
+    height: 100%;
+}
+
+.nav-links li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    position: relative;
 }
 
 .nav-links a{
     text-decoration:none;
     color:#666;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+/* Styled active item with solid block accent color as shown in reference */
+.nav-links li.active {
+    background-color: #00acc1;
+    padding: 0 20px;
+}
+
+.nav-links li.active a {
+    color: #fff;
 }
 
 .nav-links a:hover{
     color:#00acc1;
 }
+.nav-links li.active a:hover {
+    color: #fff;
+}
 
-/* HERO */
-
+/* HERO SEARCH SECTION WITH BUTTERFLY BACKGROUND */
 .hero{
-    height:280px;
-    background:url('images/hero.jpg') center/cover no-repeat;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    height: 380px;
+    background: linear-gradient(rgba(0, 151, 167, 0.05), rgba(255, 255, 255, 0.05)), 
+                url('https://images.unsplash.com/photo-1570473541596-2654ed0ec3a1?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
 }
 
 .search-box{
-    display:flex;
+    display: flex;
+    width: 100%;
+    max-width: 580px;
+    height: 54px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
 }
 
 .search-box input{
-    width:400px;
-    padding:15px;
-    border:none;
-    outline:none;
+    flex: 1;
+    padding: 0 24px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+}
+
+.search-box input::placeholder {
+    color: #009899;
 }
 
 .search-box button{
-    width:70px;
-    border:none;
-    background:#00a8b5;
-    color:#fff;
-    font-size:18px;
-    cursor:pointer;
+    width: 64px;
+    border: none;
+    background: #009899;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s ease;
 }
 
-/* SECTION */
+.search-box button:hover {
+    background: #007d7e;
+}
 
+/* MAIN CONTENT CONTAINER */
 .container{
-    width:70%;
-    margin:60px auto;
+    width: 90%;
+    max-width: 1400px;
+    margin: 50px auto 40px auto;
+    padding: 0 15px;
+}
+
+/* HEADER BAR */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 35px;
 }
 
 .section-title{
-    color:#00a8b5;
-    font-size:36px;
-    margin-bottom:40px;
+    color: #009899;
+    font-size: 28px;
+    font-weight: 400;
 }
 
-/* GALLERY */
+.top-pagination {
+    font-size: 14px;
+    color: #009899;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
 
+.top-pagination span {
+    color: #7f7f7f;
+}
+
+.top-pagination input {
+    width: 35px;
+    height: 30px;
+    text-align: center;
+    border: 1px solid #dcdcdc;
+    color: #009899;
+    font-size: 14px;
+    background-color: #f4f4f4;
+    outline: none;
+}
+
+/* GALLERY GRID RIGID ALIGNMENT */
 .gallery{
-    display:flex;
-    flex-wrap:wrap;
-    gap:25px;
-    justify-content:space-between;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
 }
 
 .card{
-    width:23%;
+    width: calc(25% - 15px); 
+    margin-bottom: 25px;
+}
+
+/* Enforcing absolute matching bounds using aspect boxes */
+.img-container {
+    width: 100%;
+    position: relative;
+    aspect-ratio: 16 / 7.2; 
+    overflow: hidden;
+    background-color: #f0f0f0;
 }
 
 .card img{
-    width:100%;
-    height:220px;
-    object-fit:cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .card-info{
-    display:flex;
-    justify-content:space-between;
-    margin-top:10px;
-    font-size:14px;
-    color:#888;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #bcbcbc;
 }
 
-/* PAGINATION */
-
+/* BOTTOM PAGINATION */
 .pagination{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin:80px 0;
+    margin:60px 0;
 }
 
 .btn{
@@ -155,10 +250,10 @@ body{
 }
 
 /* FOOTER */
-
 footer{
     background:#eaeaea;
     padding:70px 10%;
+    margin-top: 60px;
 }
 
 .footer-row{
@@ -207,58 +302,39 @@ footer{
     color:#777;
 }
 
-@media(max-width:992px){
-
-.card{
-    width:48%;
+/* RESPONSIVE LAYOUT BREAKPOINTS */
+@media(max-width:1200px){
+    .card {
+        width: calc(33.333% - 14px);
+    }
 }
 
-.container{
-    width:90%;
+@media(max-width:768px){
+    .card {
+        width: calc(50% - 10px);
+    }
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
 }
 
-.search-box input{
-    width:250px;
-}
-}
-
-@media(max-width:600px){
-
-.navbar{
-    flex-direction:column;
-    gap:20px;
-}
-
-.gallery{
-    justify-content:center;
-}
-
-.card{
-    width:100%;
-}
-
-.pagination{
-    flex-direction:column;
-    gap:20px;
-}
-
-.footer-col{
-    width:100%;
-    margin-bottom:30px;
-}
+@media(max-width:480px){
+    .card {
+        width: 100%;
+    }
 }
 </style>
-
 </head>
 <body>
 
 <nav class="navbar">
-    
     <div class="logo">
-  <i class="fa-solid fa-film" style="color: TEAL;"></i> Catalog-Z
-</div>
+        <i class="fa-solid fa-film"></i> Catalog-Z
+    </div>
     <ul class="nav-links">
-        <li><a href="#">Photos</a></li>
+        <li class="active"><a href="#">Photos</a></li>
         <li><a href="#">Videos</a></li>
         <li><a href="#">About</a></li>
         <li><a href="#">Contact</a></li>
@@ -268,18 +344,27 @@ footer{
 <section class="hero">
     <div class="search-box">
         <input type="text" placeholder="Search">
-        <button>🔍</button>
+        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
     </div>
 </section>
 
 <div class="container">
 
-    <h2 class="section-title">Latest Photos</h2>
+    <div class="section-header">
+        <h2 class="section-title">Latest Photos</h2>
+        <div class="top-pagination">
+            <span>Page</span>
+            <input type="text" value="1">
+            <span>of 200</span>
+        </div>
+    </div>
 
     <div class="gallery">
 
         <div class="card">
-            <img src="img/clock.avif">
+            <div class="img-container">
+                <img src="img/clock.avif" alt="Clocks">
+            </div>
             <div class="card-info">
                 <span>18 Oct 2020</span>
                 <span>9,906 views</span>
@@ -287,7 +372,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/plants.avif">
+            <div class="img-container">
+                <img src="img/plants.avif" alt="Succulents">
+            </div>
             <div class="card-info">
                 <span>14 Oct 2020</span>
                 <span>16,100 views</span>
@@ -295,7 +382,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/mornings.avif">
+            <div class="img-container">
+                <img src="img/mornings.avif" alt="Forest meadow">
+            </div>
             <div class="card-info">
                 <span>12 Oct 2020</span>
                 <span>12,460 views</span>
@@ -303,7 +392,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/pinky.avif">
+            <div class="img-container">
+                <img src="img/pinky.avif" alt="Headphones">
+            </div>
             <div class="card-info">
                 <span>10 Oct 2020</span>
                 <span>11,402 views</span>
@@ -311,7 +402,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/hanger.avif">
+            <div class="img-container">
+                <img src="img/hanger.avif" alt="Hanger">
+            </div>
             <div class="card-info">
                 <span>24 Sep 2020</span>
                 <span>16,008 views</span>
@@ -319,7 +412,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/chanel.avif">
+            <div class="img-container">
+                <img src="img/chanel.avif" alt="Chanel">
+            </div>
             <div class="card-info">
                 <span>20 Sep 2020</span>
                 <span>12,860 views</span>
@@ -327,7 +422,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/van.avif">
+            <div class="img-container">
+                <img src="img/van.avif" alt="Van">
+            </div>
             <div class="card-info">
                 <span>16 Sep 2020</span>
                 <span>10,900 views</span>
@@ -335,7 +432,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/nyc.avif">
+            <div class="img-container">
+                <img src="img/nyc.avif" alt="NYC">
+            </div>
             <div class="card-info">
                 <span>16 Sep 2020</span>
                 <span>10,900 views</span>
@@ -343,7 +442,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/boat.avif">
+            <div class="img-container">
+                <img src="img/boat.avif" alt="Boat">
+            </div>
             <div class="card-info">
                 <span>12 Sep 2020</span>
                 <span>11,300 views</span>
@@ -351,7 +452,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/SEA.avif">
+            <div class="img-container">
+                <img src="img/SEA.avif" alt="Sea">
+            </div>
             <div class="card-info">
                 <span>13 Sep 2020</span>
                 <span>10,300 views</span>
@@ -359,7 +462,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/turtle.avif">
+            <div class="img-container">
+                <img src="img/turtle.avif" alt="Turtle">
+            </div>
             <div class="card-info">
                 <span>14 Sep 2020</span>
                 <span>17,300 views</span>
@@ -367,7 +472,9 @@ footer{
         </div>
 
         <div class="card">
-            <img src="img/peace.avif">
+            <div class="img-container">
+                <img src="img/peace.avif" alt="Peace">
+            </div>
             <div class="card-info">
                 <span>15 Sep 2020</span>
                 <span>19,300 views</span>
@@ -377,59 +484,46 @@ footer{
     </div>
 
     <div class="pagination">
-
         <button class="btn">Previous</button>
-
         <div class="page-numbers">
             <div class="page active">1</div>
             <div class="page">2</div>
             <div class="page">3</div>
             <div class="page">4</div>
         </div>
-
         <button class="btn">Next Page</button>
-
     </div>
 
 </div>
 
 <footer>
-
-<div class="footer-row">
-
-    <div class="footer-col">
-        <h3>About Catalog-Z</h3>
-        <p>
-            Catalog-Z is a free Bootstrap template for photo and video websites.
-        </p>
-    </div>
-
-    <div class="footer-col">
-        <h3>Our Links</h3>
-        <ul>
-            <li>Advertise</li>
-            <li>Support</li>
-            <li>Our Company</li>
-            <li>Contact</li>
-        </ul>
-    </div>
-
-    <div class="footer-col">
-        <h3>Social Media</h3>
-        <div class="social">
-            <div>F</div>
-            <div>T</div>
-            <div>I</div>
-            <div>P</div>
+    <div class="footer-row">
+        <div class="footer-col">
+            <h3>About Catalog-Z</h3>
+            <p>Catalog-Z is a free Bootstrap template for photo and video websites.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Our Links</h3>
+            <ul>
+                <li>Advertise</li>
+                <li>Support</li>
+                <li>Our Company</li>
+                <li>Contact</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Social Media</h3>
+            <div class="social">
+                <div>F</div>
+                <div>T</div>
+                <div>I</div>
+                <div>P</div>
+            </div>
         </div>
     </div>
-
-</div>
-
-<div class="copyright">
-    Copyright © 2026 Catalog-Z Company.
-</div>
-
+    <div class="copyright">
+        Copyright © 2026 Catalog-Z Company.
+    </div>
 </footer>
 
 </body>
