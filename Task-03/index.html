@@ -58,7 +58,7 @@ body{
     transition: color 0.2s ease;
 }
 
-/* Styled active item with solid block accent color as shown in reference */
+/* Active styling mimicking your reference image layout exactly */
 .nav-links li.active {
     background-color: #00acc1;
     padding: 0 20px;
@@ -75,11 +75,15 @@ body{
     color: #fff;
 }
 
-/* HERO SEARCH SECTION WITH BUTTERFLY BACKGROUND */
+/* HERO SEARCH SECTION - FIXED EMBEDDED DUCK BACKGROUND */
 .hero{
+    width: 100%;
     height: 380px;
-    background: linear-gradient(rgba(0, 151, 167, 0.05), rgba(255, 255, 255, 0.05)), 
-                url('https://images.unsplash.com/photo-1570473541596-2654ed0ec3a1?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    /* Embedded SVG background directly in the CSS code so it never fails to load */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='xMidYMid slice'><rect width='100%25' height='100%25' fill='%23b2ebf2'/><path d='M0,250 Q300,220 600,250 T1200,250 L1200,400 L0,400 Z' fill='%2380deea' opacity='0.5'/><path d='M0,280 Q400,310 800,280 T1200,280 L1200,400 L0,400 Z' fill='%234dd0e1' opacity='0.3'/><g transform='translate(250, 140) scale(1.3)'><path d='M60,40 C70,10 100,10 110,30 C120,40 115,60 95,65 C70,70 50,85 30,85 C10,85 0,70 5,55 C10,45 25,45 35,55 C45,65 55,55 60,40 Z' fill='%23ffffff'/><path d='M105,25 Q125,23 120,33 Z' fill='%23ff9800'/><circle cx='95' cy='28' r='2' fill='%23000000'/><path d='M30,85 C50,110 90,105 105,80 C80,82 50,80 30,85 Z' fill='%23e0f7fa' opacity='0.7'/></g></svg>");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -91,7 +95,7 @@ body{
     width: 100%;
     max-width: 580px;
     height: 54px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    box-shadow: 0 8px 24px rgba(0,151,167,0.2);
     border-radius: 4px;
     overflow: hidden;
     position: relative;
@@ -186,7 +190,7 @@ body{
     margin-bottom: 25px;
 }
 
-/* Enforcing absolute matching bounds using aspect boxes */
+/* Bounding container enforcing exact row dimensions across all elements */
 .img-container {
     width: 100%;
     position: relative;
